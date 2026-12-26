@@ -28,7 +28,7 @@ concurrency:
 jobs:
   no-suppressions-or-legacy-annotations:
     name: Ban suppressions and legacy annotations
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 15
     permissions:
       contents: read
@@ -48,7 +48,7 @@ jobs:
 
   quality:
     name: ${{ matrix.id }}
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 15
     permissions:
       contents: read
@@ -78,7 +78,7 @@ jobs:
 
   prepare-shards:
     name: Prepare test shards
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 15
     permissions:
       contents: read
@@ -253,7 +253,7 @@ jobs:
     name: pytest
     needs: [prepare-shards, pytest-shards]
     if: ${{ always() }}
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 15
     permissions:
       contents: read
@@ -268,7 +268,7 @@ jobs:
   collect-test-timings:
     name: Collect test timings
     needs: [prepare-shards, pytest-summary, playwright-summary]
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 15
     permissions:
       contents: read
@@ -310,7 +310,7 @@ jobs:
     name: playwright
     needs: [prepare-shards, playwright-shards]
     if: ${{ always() }}
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 15
     permissions:
       contents: read

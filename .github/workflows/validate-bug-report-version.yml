@@ -15,7 +15,7 @@ permissions:
 jobs:
   validate:
     if: contains(github.event.issue.labels.*.name, 'bug')
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 5
     steps:
       - name: Validate FCC version
