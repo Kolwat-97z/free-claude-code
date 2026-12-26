@@ -15,7 +15,7 @@ concurrency:
 jobs:
   version-policy:
     name: Version policy
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 15
     permissions:
       contents: read
